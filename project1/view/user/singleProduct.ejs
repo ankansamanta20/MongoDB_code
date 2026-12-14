@@ -1,0 +1,24 @@
+<%- include('../layout/header.ejs') %>
+</head>
+<body>
+  <div class="container py-5">
+    <% if (data) { %>
+      <div class="card mx-auto shadow-sm" style="max-width: 500px;">
+        <div class="card-header bg-dark text-white text-center py-3">
+          <h4 class="mb-0"><%= data.product_name %></h4>
+        </div>
+
+        <div class="card-body p-4">
+          <p class="mb-2"><strong>Price:</strong> ₹<%= data.product_price %></p>
+          <p class="mb-2"><strong>Color:</strong> <%= data.product_color %></p>
+          <p class="mb-4"><strong>Description:</strong> <%= data.product_description %></p>
+
+          <a href="/user" class="btn btn-primary w-100">Back</a>
+        </div>
+      </div>
+    <% } else { %>
+      <p class="text-center">Product not found.</p>
+    <% } %>
+  </div>
+</body>
+</html>

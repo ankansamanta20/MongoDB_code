@@ -1,0 +1,58 @@
+<%- include('../layout/header.ejs') %>
+    <link rel="stylesheet" href="css/userFile.css">
+    </head>
+
+    <body>
+        <nav>
+            <%- include('../layout/navbar.ejs') %>
+
+        </nav>
+        <section class="cards-section py-5">
+            <div class="container">
+                <h2 class="text-center text-white fw-bold mb-4">Our Products</h2>
+
+                <% if (data.length> 0) { %>
+                    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+                        <% data.forEach(item=> { %>
+                            <div class="col">
+                                <div class="card h-100 border-0 shadow-sm rounded-3 overflow-hidden">
+
+                                    <div class="product-card-banner d-flex align-items-center justify-content-center cardc" ">
+                                        <span
+                                            class=" badge rounded-pill bg-dark bg-opacity-50 px-3 py-2 fs-6
+                                        text-uppercase">
+                                        Product Name
+                                        </span>
+                                    </div>
+
+
+                                    <div class="card-body d-flex flex-column p-4">
+                                        <h4 class="card-title text-center fw-bold text-dark mb-3">
+                                            <%= item.product_name %>
+                                        </h4>
+                                        <p class="card-text text-center text-success fw-semibold text-capitalize mb-4">
+                                            Color: <%= item.product_color %>
+                                        </p>
+
+
+                                        <a href="user/product/<%= item.id %>"
+                                            class="btn btn-primary w-100 fw-bold py-2 mt-auto">
+                                            DETAILS
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <% }) %>
+                    </div>
+                    <% } else { %>
+                        <p class="text-center text-white fs-5 fw-semibold">No products available.</p>
+                        <% } %>
+            </div>
+        </section>
+        <footer>
+            <%- include('../layout/footer.ejs') %>
+
+        </footer>
+    </body>
+
+    </html>

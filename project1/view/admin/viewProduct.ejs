@@ -1,0 +1,59 @@
+<%- include('../layout/header.ejs') %>
+    <link rel="stylesheet" href="css/viewProduct.css">
+    </head>
+
+    <body>
+        <nav>
+            <%- include('../layout/navbar.ejs') %>
+        </nav>
+        <div class="product-table-wrapper">
+            <h2 class="product-table-heading">Product List</h2>
+
+            <% if (data.length> 0) { %>
+                <table class="product-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Product Name</th>
+                            <th>Price</th>
+                            <th>Color</th>
+                            <th>Description</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% data.forEach((item, index)=> { %>
+                            <tr>
+                                <td>
+                                    <%= index + 1 %>
+                                </td>
+                                <td>
+                                    <%= item.product_name %>
+                                </td>
+                                <td>₹<%= item.product_price %>
+                                </td>
+                                <td>
+                                    <%= item.product_color %>
+                                </td>
+                                <td>
+                                    <%= item.product_description %>
+                                </td>
+                                <td>
+                                    <a href="/admin/product/<%= item.id%>" class="btn btn-dark">edit</a>
+                                    <a href="/admin/delete/<%= item.id%>" class="btn btn-dark">delete</a>
+                                </td>
+                            </tr>
+                            <% }) %>
+                    </tbody>
+                </table>
+                <% } else { %>
+                    <p class="empty-message">No products available.</p>
+                    <% } %>
+        </div>
+        <footer>
+            <%- include('../layout/footer.ejs') %>
+
+        </footer>
+    </body>
+
+    </html>

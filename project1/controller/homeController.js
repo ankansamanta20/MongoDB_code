@@ -1,3 +1,10 @@
-exports.homePage=(req,res)=>{
-    res.render('homePage')
+const getHome=(req,res)=>{
+    res.render('home',{
+        title:"Home Page",
+        cssFile:undefined
+
+    })
 }
+
+
+module.exports={getHome}

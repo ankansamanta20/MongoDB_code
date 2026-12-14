@@ -1,9 +1,8 @@
-const express = require('express');
-const {homePage}=require('../controller/homeController.js')
+const express=require('express');
+const {getHome}=require('../controller/homeController')
 const homeRouter=express.Router();
 
-homeRouter.get('/',homePage)
-
+homeRouter.get('/', getHome)
 
 
 

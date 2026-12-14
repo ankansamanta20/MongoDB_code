@@ -1,9 +1,12 @@
 const express = require('express');
 const server = express();
+const path=require('path')
 const dotenv = require('dotenv');
 dotenv.config();
 
-const homeRouter = require('./router/homeRouter.js')
+const homeRouter=require('./router/homeRouter.js')
+const adminRouter=require('./router/adminRouter.js')
+const userRouter=require('./router/userRouter.js')
 const { mongoConnect } = require('./utils/database.js')
 
 PORT = process.env.PORT || 2000;
@@ -16,8 +19,10 @@ server.set('view engine', 'ejs');
 server.set('views', 'view');
 
 
+server.use(express.static(path.join(__dirname,'public')))
 server.use(homeRouter);
-
+server.use(adminRouter);
+server.use(userRouter);
 const StartServer = async () => {
     try {
         await mongoConnect();
