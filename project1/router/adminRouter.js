@@ -10,11 +10,11 @@ adminRouter.get('/details' , submitAdmin);
 
 adminRouter.get('/viewpage' , viewProduct);
 
-// adminRouter.get('/admin/product/:product_id', editPage);
+adminRouter.get('/admin/product/:product_id', editPage);
 
-// adminRouter.post('/formEditData', posteditPage)
+adminRouter.post('/formEditData', posteditPage)
 
-// adminRouter.get('/admin/delete/:product_id', deletePage)
+adminRouter.get('/admin/delete/:product_id', deletePage)
 
 
 module.exports=adminRouter;

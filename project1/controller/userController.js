@@ -1,19 +1,44 @@
-// const Product=require('../model/product.js')
+const Product=require('../model/product.js')
 
 
-// exports.getUser=(req,res)=>{
-//     Product.fetchData(product=>{
-//         // console.log("Fetch Product",product);
-//         res.render('user/userView',{
-//             title:"Product Page",
-//             data:product
+exports.getUser=async (req,res)=>{
+   try {
+        const product = await Product.fetchData()
+        // console.log("Fetch Product",product);
 
-//         })
-//     })
-// }
+        res.render('user/userView', {
+            title: "User Display",
+            data: product
 
-// exports.userViewProduct=(req,res)=>{
-//     // console.log("ID of Product:",req.params.product_Id);
+        })
+    } catch (error) {
+        console.log("Error to create product");
+        res.status(500).send('unable to load form')
+    }
+}
+
+exports.userViewProduct=async (req,res)=>{
+    try {
+        const pid = req.params.product_id;
+        // console.log("Id to update", pid);
+        const product = await Product.fetchSingleProduct(pid);
+
+        if (!product) {
+            return res.status(404).send('Product not found')
+        }
+        // console.log("product data to de edited", product);
+        res.render("user/singleProduct", {
+            title: "Single Product",
+            data: product
+        })
+    } catch (error) {
+        console.error("Error to fetch product", error.message);
+        res.status(404).send("something went wrong")
+    }
+
+}
+
+    // console.log("ID of Product:",req.params.product_Id);
 //     let pid=req.params.product_id;
 //     Product.getProductByID(pid,(err, product)=>{
 //         if(err){

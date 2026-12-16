@@ -50,50 +50,77 @@ exports.viewProduct = async (req, res) => {
     }
 }
 
-// exports.editPage=(req,res)=>{
-//     let pid=req.params.product_id;
-//     Product.getProductByID(pid,(err, product)=>{
-//         if(err){
-//             res.write("Product Not Found");
-//             res.end();
-//         }
-//         // console.log("Single Product",product);
-//         res.render("admin/EditProduct",{
-//             title:"Edit Product",
-//             data:product
-//         })
-//     })
-// }
+exports.editPage = async (req, res) => {
+    try {
+        const pid = req.params.product_id;
+        console.log("Id to update", pid);
+        const product = await Product.fetchSingleProduct(pid);
 
-// exports.posteditPage=(req,res)=>{
-//     console.log("recieved data",req.body);
-//     const productId = req.body.product_id;
-//     const productData = {
-//         product_name: req.body.product_title,
-//         product_price: req.body.product_price,
-//         product_color: req.body.product_color,
-//         product_description: req.body.description
-//     };
-//     Product.editData(productId, productData, (err, updatedProduct)=>{
-//         if(err){
-//             res.write("<p>Something went wrong</p>")
-//             res.end();
-//         }
-//         console.log("Product Updated",updatedProduct);
-//         res.redirect('/viewpage')
-//     });
-// }
-// exports.deletePage=(req,res)=>{
-//     let pid=req.params.product_id;
-//     Product.deleteData(pid, (err, deletedProduct) => {
-//         if (err) {
-//             res.write("<p>Something went wrong</p>")
-//             res.end();
-//         }
-//         console.log("Product Deleted:", deletedProduct);
-//         res.redirect('/viewpage');
-//     });
-// }
+        if (!product) {
+            return res.status(404).send('Product not found')
+        }
+        console.log("product data to de edited", product);
+        res.render("admin/EditProduct", {
+            title: "Edit Product",
+            data: product
+        })
+    } catch (error) {
+        console.error("Error to fetch product", error.message);
+        res.status(404).send("something went wrong")
+    }
+}
+
+exports.posteditPage =async (req, res) => {
+    try {
+        // console.log("recieved data", req.body);
+        const productId = req.body.product_id;
+        // console.log("product id",req.body.product_id);
+        const productData = {
+            product_name: req.body.product_title,
+            product_price: req.body.product_price,
+            product_color: req.body.product_color,
+            product_description: req.body.description
+        };
+        const product = await Product.editData(productId,productData);
+         if (!product) {
+            return res.status(404).send('Product not found')
+        }
+        console.log("Product Updated", product);
+         res.redirect("/viewpage");
+    } catch (error) {
+        console.error("Error to fetch product", error.message);
+        res.status(404).send("something went wrong")
+    }
+    
+}
+exports.deletePage=async (req,res)=>{
+    try {
+        const pid = req.params.product_id;
+        console.log("Id to delete", pid);
+        const product = await Product.deleteData(pid);
+
+        if (!product) {
+            return res.status(404).send('Product not found')
+        }
+        // console.log("product data to de edited", product);
+        res.redirect('/viewpage');
+        
+    } catch (error) {
+        console.error("Error to fetch product", error.message);
+        res.status(404).send("something went wrong")
+    }
+
+
+    // let pid=req.params.product_id;
+    // Product.deleteData(pid, (err, deletedProduct) => {
+    //     if (err) {
+    //         res.write("<p>Something went wrong</p>")
+    //         res.end();
+    //     }
+    //     console.log("Product Deleted:", deletedProduct);
+    //     res.redirect('/viewpage');
+    // });
+}
 
 
 // module.exports={getAdmin,postAdmin,submitAdmin}
