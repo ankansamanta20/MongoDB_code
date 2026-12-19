@@ -23,6 +23,12 @@ server.use(express.static(path.join(__dirname,'public')))
 server.use(homeRouter);
 server.use(adminRouter);
 server.use(userRouter);
+
+server.use((req,res)=>{
+    res.status(404).render('pageNotFound',{
+        title:'404'
+    })
+})
 const StartServer = async () => {
     try {
         await mongoConnect();
