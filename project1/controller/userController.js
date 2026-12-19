@@ -1,8 +1,8 @@
-const Product=require('../model/product.js')
+const Product = require('../model/product.js')
 
 
-exports.getUser=async (req,res)=>{
-   try {
+exports.getUser = async (req, res) => {
+    try {
         const product = await Product.fetchData()
         // console.log("Fetch Product",product);
 
@@ -17,7 +17,7 @@ exports.getUser=async (req,res)=>{
     }
 }
 
-exports.userViewProduct=async (req,res)=>{
+exports.userViewProduct = async (req, res) => {
     try {
         const pid = req.params.product_id;
         // console.log("Id to update", pid);
@@ -38,7 +38,7 @@ exports.userViewProduct=async (req,res)=>{
 
 }
 
-    // console.log("ID of Product:",req.params.product_Id);
+// console.log("ID of Product:",req.params.product_Id);
 //     let pid=req.params.product_id;
 //     Product.getProductByID(pid,(err, product)=>{
 //         if(err){
@@ -51,5 +51,21 @@ exports.userViewProduct=async (req,res)=>{
 //             data:product
 //         })
 //     })
-    
+
 // }
+exports.postUserSearch = async (req, res) => {
+    try {
+        const getValue = req.body.q;
+        // console.log("typeof collected data", typeof (getValue));
+        const product = await Product.searchProduct(getValue);
+        // console.log("Searched product", product);
+        res.render('user/userView', {   
+            title: 'Search Results',
+            data: product                 
+        });
+
+    } catch (error) {
+        console.error("Error to search product", error.message);
+        res.status(404).send("something went wrong")
+    }
+}

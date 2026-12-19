@@ -12,3 +12,67 @@
 .cardc{
     background-color: rgb(45, 174, 206);
 }
+.products-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.products-search-form {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    max-width: 360px;
+    margin-left: auto;
+}
+
+.products-search-input {
+    flex: 1;
+    padding: 10px 14px;
+    font-size: 15px;
+    color: #212529;
+    background-color: #ffffff;
+    border: 1px solid #ced4da;
+    border-right: none;
+    border-radius: 6px 0 0 6px;
+    outline: none;
+}
+
+.products-search-input::placeholder {
+    color: #495057;
+}
+
+.products-search-input:focus {
+    border-color: #0d6efd;
+}
+
+.products-search-btn {
+    padding: 10px 18px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #ffffff;
+    background-color: #0d6efd;
+    border: 1px solid #0d6efd;
+    border-radius: 0 6px 6px 0;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.products-search-btn:hover {
+    background-color: #0b5ed7;
+}
+
+@media (max-width: 600px) {
+    .products-topbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .products-search-form {
+        max-width: 100%;
+        margin-left: 0;
+    }
+}

@@ -1,5 +1,5 @@
 <%- include('../layout/header.ejs') %>
-    <link rel="stylesheet" href="css/userFile.css">
+    <link rel="stylesheet" href="/css/userFile.css">
     </head>
 
     <body>
@@ -9,7 +9,14 @@
         </nav>
         <section class="cards-section py-5">
             <div class="container">
-                <h2 class="text-center text-white fw-bold mb-4">Our Products</h2>
+                <div class="products-topbar">
+                    <h2 class="text-white fw-bold mb-0">Our Products</h2>
+
+                    <form action="/user/search" method="POST" class="products-search-form" role="search">
+                        <input type="search" name="q" class="products-search-input" placeholder="Search products...">
+                        <button type="submit" class="products-search-btn">Search</button>
+                    </form>
+                </div>
 
                 <% if (data.length> 0) { %>
                     <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">

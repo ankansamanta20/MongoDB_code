@@ -1,7 +1,7 @@
 const { MongoClient } = require('mongodb');
 
 let dbURL=process.env.MONGO_URL;
-console.log("Database url",dbURL);
+// console.log("Database url",dbURL);
 
 let _db;
 let _client;
@@ -10,6 +10,7 @@ const mongoConnect=async ()=>{
     try{
         if(!dbURL){
             console.log("MongoDB URl is missing from environment variables");
+            return; //if (!dbURL) block stops it early.
             
         }
         _client = new MongoClient(dbURL);

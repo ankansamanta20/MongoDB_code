@@ -67,9 +67,9 @@ module.exports = class Product {
     static async deleteData(id) {
         try {
             const db = getDb();
-            const deleted = await db.collection('productdata').deleteOne({ _id:new ObjectId(id)});
+            const deleted = await db.collection('productdata').deleteOne({ _id: new ObjectId(id) });
             // console.log("Resut after update",deleted);
-             if (deleted.matchedCount === 0) {
+            if (deleted.matchedCount === 0) {
                 console.log("Product not found");
                 return false;
             }
@@ -81,5 +81,23 @@ module.exports = class Product {
             throw err;
         }
 
+    }
+    static async searchProduct(searchData) {
+        try {
+            const db = getDb();
+
+            const result = await db.collection('productdata').find({
+                $or: [
+                    { product_name: { $regex: searchData, $options: 'i' } },
+                    { product_color: { $regex: searchData, $options: 'i' } },
+                    { product_description: { $regex: searchData, $options: 'i' } },
+                ]
+            }).toArray();
+            return result;
+        } catch (err) {
+            console.error("Error to search product", err.message);
+            throw err;
+
+        }
     }
 }
